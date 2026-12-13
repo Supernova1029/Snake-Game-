@@ -6,18 +6,19 @@ A snake game for desktop, made with Java and JavaFX.
 
 ## Features
 
-- Rocks on the field: 5 at the start, and a new one every 10 seconds, up to 15
+- Rocks on the field: 5 at the start, then more over time, up to 15. A blinking "!" shows where the next one lands
 - Red food gives 10 points, star food gives 100
 - The snake gets faster after every 5 foods
-- Score and high score (the high score resets when you close the game)
-- Pause, restart and a game over screen
+- Smooth movement, with small effects when you eat or crash
+- Score, level and a high score that is saved between games
+- Start, pause and game over screens
 
 ## Controls
 
 | Key | Action |
 |---|---|
 | Arrow keys or WASD | Move |
-| Space | Pause or resume |
+| Space | Start, pause or resume |
 | R | Restart |
 | Esc | Exit |
 
