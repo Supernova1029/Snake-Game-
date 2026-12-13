@@ -107,7 +107,7 @@ public class SnakeGame extends Application {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
 
-        primaryStage.setTitle("Google Snake Game");
+        primaryStage.setTitle("Snake Game");
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
         primaryStage.initStyle(StageStyle.UNDECORATED);
@@ -164,7 +164,7 @@ public class SnakeGame extends Application {
         leftSection.setAlignment(Pos.CENTER_LEFT);
         leftSection.setPadding(new Insets(0, 0, 0, 20));
 
-        Label title = new Label("GOOGLE SNAKE");
+        Label title = new Label("SNAKE GAME");
         title.getStyleClass().add("title-label");
         leftSection.getChildren().add(title);
 
