@@ -1,136 +1,202 @@
+/*
+ * Paper and ink: flat colors, dark outlines and hard shadows,
+ * like a printed board game. The same colors are in Theme.java.
+ *
+ * paper       #f2ead8
+ * paper light #fbf6ea
+ * ink         #231c15
+ * tomato      #d9472b
+ */
+
 .root {
-    -fx-background-color: linear-gradient(to bottom, #14275e, #0b1638);
-    -fx-font-family: 'Segoe UI', 'Arial', sans-serif;
+    -fx-background-color: #f2ead8;
+    -fx-font-family: "Space Mono";
+    -fx-font-size: 14px;
+    -fx-font-smoothing-type: gray;
 }
 
-.header {
-    -fx-padding: 14 24 14 24;
-    -fx-background-color: #0b1638;
+.label {
+    -fx-text-fill: #231c15;
 }
 
-.title-label {
-    -fx-text-fill: white;
-    -fx-font-size: 24px;
+.label, .button {
+    -fx-font-smoothing-type: gray;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-font-family: "Space Mono";
     -fx-font-weight: bold;
-}
-
-.control-button, .exit-button, .play-button {
-    -fx-background-color: #24408f;
-    -fx-text-fill: white;
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-padding: 8 16;
-    -fx-background-radius: 99;
+    -fx-text-fill: #231c15;
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 0;
+    -fx-padding: 6 16;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 3, 3);
 }
 
-.control-button:hover {
-    -fx-background-color: #2f5bff;
+.button:hover {
+    -fx-background-color: #231c15, #ffffff;
 }
 
-.exit-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #a9bffa;
+.button:pressed {
+    -fx-translate-x: 2;
+    -fx-translate-y: 2;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 1, 1);
 }
 
-.exit-button:hover {
-    -fx-background-color: #d93844;
-    -fx-text-fill: white;
+.button.primary {
+    -fx-background-color: #231c15, #d9472b;
+    -fx-text-fill: #fbf6ea;
 }
 
-.center-container {
-    -fx-padding: 16 20 16 20;
+.button.primary:hover {
+    -fx-background-color: #231c15, #e85d40;
 }
 
-.game-container {
-    -fx-padding: 8;
-    -fx-background-color: #0b1638;
-    -fx-background-radius: 20;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 24, 0.2, 0, 6);
+/* ---------- Small text ---------- */
+
+.caption {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b5f52;
+}
+
+.tag {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #fbf6ea;
+    -fx-background-color: #231c15;
+    -fx-padding: 1 6;
+}
+
+.tag-hot {
+    -fx-background-color: #d9472b;
+}
+
+.key {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 1.5;
+    -fx-padding: 2 7;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 2, 2);
+}
+
+.key-action {
+    -fx-font-size: 12px;
+}
+
+/* ---------- The board ---------- */
+
+/* An ink border with a hard shadow, drawn with backgrounds instead of an effect,
+   so the board that animates under it does not redraw a shadow every frame */
+.board-frame {
+    -fx-background-color: #231c15, #231c15;
+    -fx-background-insets: 7 0 0 7, 0 7 7 0;
+    -fx-padding: 3 10 10 3;
 }
 
 .overlay {
-    -fx-background-color: rgba(11, 22, 56, 0.78);
+    -fx-background-color: rgba(35, 28, 21, 0.35);
 }
 
-.overlay-title {
-    -fx-text-fill: white;
-    -fx-font-size: 46px;
-    -fx-font-weight: bold;
+.card {
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 3;
+    -fx-padding: 22 26 26 26;
+    -fx-min-width: 300;
+    -fx-max-width: 340;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 7, 7);
 }
 
-.overlay-text {
-    -fx-text-fill: #dbe5fd;
-    -fx-font-size: 18px;
+.card-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 34px;
 }
 
-.overlay-hint {
-    -fx-text-fill: #a9bffa;
+.card-text {
     -fx-font-size: 13px;
 }
 
-.play-button {
-    -fx-background-color: #2f5bff;
-    -fx-font-size: 17px;
-    -fx-padding: 12 34;
+/* ---------- Main menu ---------- */
+
+.menu {
+    -fx-padding: 48 48 48 64;
 }
 
-.play-button:hover {
-    -fx-background-color: #5077ff;
+.menu-left {
+    -fx-min-width: 340;
+    -fx-pref-width: 340;
+    -fx-pref-height: 520;
+    -fx-max-height: 520;
 }
 
-.stats-panel {
-    -fx-padding: 22;
-    -fx-background-color: rgba(255, 255, 255, 0.08);
-    -fx-background-radius: 20;
-    -fx-min-width: 236;
-    -fx-max-width: 236;
+.menu-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 80px;
+    -fx-padding: -16 0 -8 -4;
 }
 
-.panel-title {
-    -fx-text-fill: #a9bffa;
-    -fx-font-size: 12px;
+.menu-item {
     -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-padding: 3 12;
+    -fx-cursor: hand;
+}
+
+.menu-item.selected {
+    -fx-background-color: #231c15;
+    -fx-text-fill: #fbf6ea;
+}
+
+.rule-text {
+    -fx-font-size: 13px;
+}
+
+.best-value {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 40px;
+    -fx-padding: -6 0 0 0;
+}
+
+/* ---------- Game screen ---------- */
+
+.game-screen {
+    -fx-padding: 24 32 32 32;
+}
+
+.game-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 26px;
+}
+
+.sidebar {
+    -fx-min-width: 230;
+    -fx-pref-width: 230;
 }
 
 .score-value {
-    -fx-text-fill: white;
-    -fx-font-size: 48px;
-    -fx-font-weight: bold;
-    -fx-padding: -10 0 0 0;
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 60px;
+    -fx-padding: -14 0 6 0;
+}
+
+.stat-row {
+    -fx-padding: 6 0 4 0;
+    -fx-border-color: transparent transparent #231c15 transparent;
+    -fx-border-width: 0 0 1.5 0;
+    -fx-border-style: segments(2, 3);
 }
 
 .stat-name {
-    -fx-text-fill: #dbe5fd;
     -fx-font-size: 14px;
 }
 
 .stat-value {
-    -fx-text-fill: white;
+    -fx-font-weight: bold;
     -fx-font-size: 16px;
-    -fx-font-weight: bold;
-}
-
-.panel-section {
-    -fx-padding: 16 0 0 0;
-    -fx-border-color: rgba(255, 255, 255, 0.16) transparent transparent transparent;
-}
-
-.key {
-    -fx-text-fill: white;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-background-color: rgba(255, 255, 255, 0.12);
-    -fx-background-radius: 6;
-    -fx-padding: 3 8;
-}
-
-.footer {
-    -fx-padding: 12;
-    -fx-background-color: #0b1638;
-}
-
-.footer-label {
-    -fx-text-fill: #a9bffa;
-    -fx-font-size: 13px;
 }

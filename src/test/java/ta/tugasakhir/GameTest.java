@@ -251,6 +251,43 @@ class GameTest {
     }
 
     @Test
+    void readyGivesANewBoardThatWaitsForThePlayer() {
+        game.foods().add(new Food(6, 7, false));
+        step();
+        game.ready();
+
+        assertEquals(Game.State.READY, game.state());
+        assertEquals(0, game.score());
+        assertEquals(3, game.length());
+        game.update(1);
+        assertHeadAt(5, 7);
+    }
+
+    @Test
+    void isFreeKnowsWhatIsSafe() {
+        assertTrue(game.isFree(6, 7));
+        assertFalse(game.isFree(Game.WIDTH, 7), "outside the board");
+        assertFalse(game.isFree(4, 7), "the snake's body");
+        assertTrue(game.isFree(3, 7), "the tail moves away on the same step");
+
+        game.rocks().add(new Point(6, 8));
+        assertFalse(game.isFree(6, 8), "a rock");
+    }
+
+    @ParameterizedTest
+    @ValueSource(longs = {1, 2, 3})
+    void autopilotEatsAndStaysAliveForAWhile(long seed) {
+        Game demo = new Game(new Random(seed));
+        demo.start();
+        for (int i = 0; i < 150 && demo.state() == Game.State.PLAYING; i++) {
+            Autopilot.steer(demo);
+            demo.update(demo.stepDuration());
+        }
+        assertEquals(Game.State.PLAYING, demo.state(), "the demo snake should survive 150 steps");
+        assertTrue(demo.score() > 0, "the demo snake should eat something");
+    }
+
+    @Test
     void startingAgainResetsEverything() {
         game.foods().add(new Food(6, 7, true));
         step();
