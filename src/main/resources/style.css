@@ -1,0 +1,202 @@
+/*
+ * Paper and ink: flat colors, dark outlines and hard shadows,
+ * like a printed board game. The same colors are in Theme.java.
+ *
+ * paper       #f2ead8
+ * paper light #fbf6ea
+ * ink         #231c15
+ * tomato      #d9472b
+ */
+
+.root {
+    -fx-background-color: #f2ead8;
+    -fx-font-family: "Space Mono";
+    -fx-font-size: 14px;
+    -fx-font-smoothing-type: gray;
+}
+
+.label {
+    -fx-text-fill: #231c15;
+}
+
+.label, .button {
+    -fx-font-smoothing-type: gray;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-font-family: "Space Mono";
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #231c15;
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 0;
+    -fx-padding: 6 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 3, 3);
+}
+
+.button:hover {
+    -fx-background-color: #231c15, #ffffff;
+}
+
+.button:pressed {
+    -fx-translate-x: 2;
+    -fx-translate-y: 2;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 1, 1);
+}
+
+.button.primary {
+    -fx-background-color: #231c15, #d9472b;
+    -fx-text-fill: #fbf6ea;
+}
+
+.button.primary:hover {
+    -fx-background-color: #231c15, #e85d40;
+}
+
+/* ---------- Small text ---------- */
+
+.caption {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b5f52;
+}
+
+.tag {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #fbf6ea;
+    -fx-background-color: #231c15;
+    -fx-padding: 1 6;
+}
+
+.tag-hot {
+    -fx-background-color: #d9472b;
+}
+
+.key {
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 1.5;
+    -fx-padding: 2 7;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 2, 2);
+}
+
+.key-action {
+    -fx-font-size: 12px;
+}
+
+/* ---------- The board ---------- */
+
+/* An ink border with a hard shadow, drawn with backgrounds instead of an effect,
+   so the board that animates under it does not redraw a shadow every frame */
+.board-frame {
+    -fx-background-color: #231c15, #231c15;
+    -fx-background-insets: 7 0 0 7, 0 7 7 0;
+    -fx-padding: 3 10 10 3;
+}
+
+.overlay {
+    -fx-background-color: rgba(35, 28, 21, 0.35);
+}
+
+.card {
+    -fx-background-color: #231c15, #fbf6ea;
+    -fx-background-insets: 0, 3;
+    -fx-padding: 22 26 26 26;
+    -fx-min-width: 300;
+    -fx-max-width: 340;
+    -fx-effect: dropshadow(gaussian, #231c15, 0, 0, 7, 7);
+}
+
+.card-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 34px;
+}
+
+.card-text {
+    -fx-font-size: 13px;
+}
+
+/* ---------- Main menu ---------- */
+
+.menu {
+    -fx-padding: 48 48 48 64;
+}
+
+.menu-left {
+    -fx-min-width: 340;
+    -fx-pref-width: 340;
+    -fx-pref-height: 520;
+    -fx-max-height: 520;
+}
+
+.menu-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 80px;
+    -fx-padding: -16 0 -8 -4;
+}
+
+.menu-item {
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-padding: 3 12;
+    -fx-cursor: hand;
+}
+
+.menu-item.selected {
+    -fx-background-color: #231c15;
+    -fx-text-fill: #fbf6ea;
+}
+
+.rule-text {
+    -fx-font-size: 13px;
+}
+
+.best-value {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 40px;
+    -fx-padding: -6 0 0 0;
+}
+
+/* ---------- Game screen ---------- */
+
+.game-screen {
+    -fx-padding: 24 32 32 32;
+}
+
+.game-title {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 26px;
+}
+
+.sidebar {
+    -fx-min-width: 230;
+    -fx-pref-width: 230;
+}
+
+.score-value {
+    -fx-font-family: "Archivo Black";
+    -fx-font-size: 60px;
+    -fx-padding: -14 0 6 0;
+}
+
+.stat-row {
+    -fx-padding: 6 0 4 0;
+    -fx-border-color: transparent transparent #231c15 transparent;
+    -fx-border-width: 0 0 1.5 0;
+    -fx-border-style: segments(2, 3);
+}
+
+.stat-name {
+    -fx-font-size: 14px;
+}
+
+.stat-value {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
