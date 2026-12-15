@@ -34,12 +34,12 @@ class Effects {
     }
 
     void celebrate(Food food) {
-        Color color = food.special ? Color.web("#ffc93c") : Color.web("#ff5a5f");
+        Color color = food.special ? Theme.GOLD : Theme.TOMATO;
         for (int i = 0; i < (food.special ? 18 : 10); i++) {
             double angle = random.nextDouble() * Math.PI * 2, speed = 50 + random.nextDouble() * 110;
             addParticle(food, Math.cos(angle) * speed, Math.sin(angle) * speed, 0.5, color, null);
         }
-        addParticle(food, 0, -45, 0.8, Color.WHITE, "+" + food.points);
+        addParticle(food, 0, -45, 0.8, Theme.PAPER_LIGHT, "+" + food.points);
     }
 
     private void addParticle(Point from, double vx, double vy, double duration, Color color, String text) {

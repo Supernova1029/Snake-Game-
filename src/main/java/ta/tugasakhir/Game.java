@@ -55,6 +55,12 @@ class Game {
 
     /* ---------------- Kontrol ---------------- */
 
+    /* Papan baru yang menunggu pemain menekan tombol */
+    void ready() {
+        reset();
+        state = State.READY;
+    }
+
     void start() {
         reset();
         state = State.PLAYING;
@@ -209,6 +215,16 @@ class Game {
     }
 
     /* ---------------- Untuk tampilan ---------------- */
+
+    /* Kotak yang aman dimasuki kepala pada langkah berikutnya */
+    boolean isFree(int x, int y) {
+        if (warningRock != null && warningRock.at(x, y)) return false;
+        return !hitsSomething(new Point(x, y));
+    }
+
+    boolean hasPendingTurn() {
+        return !turns.isEmpty();
+    }
 
     State state() { return state; }
     Direction direction() { return direction; }
