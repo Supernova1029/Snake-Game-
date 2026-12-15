@@ -24,14 +24,26 @@ A snake game for desktop, made with Java and JavaFX.
 
 ## Run it
 
-You need a JDK (17 or newer) and [JavaFX](https://openjfx.io).
-
-The easiest way is a JavaFX project in IntelliJ IDEA. Put the files here:
+You need a JDK (17 or newer) and [Maven](https://maven.apache.org). Maven downloads JavaFX for you.
 
 ```
-src/main/java/ta/tugasakhir/Launcher.java
-src/main/java/ta/tugasakhir/SnakeGame.java
-src/main/resources/style.css
+mvn javafx:run
 ```
 
-Then run `Launcher`.
+In IntelliJ IDEA, open the folder as a Maven project and run `SnakeGame`.
+
+To run the tests:
+
+```
+mvn test
+```
+
+## Code
+
+| File | What it does |
+|---|---|
+| `Game.java` | The rules: moving, eating, rocks and levels. No JavaFX, so it is easy to test |
+| `BoardRenderer.java` | Draws the board, rocks, food, snake and effects |
+| `Effects.java` | Particles, score pop-ups and screen shake |
+| `SnakeGame.java` | The window, buttons, keyboard and high score |
+| `GameTest.java` | Tests for the rules |
