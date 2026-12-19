@@ -40,6 +40,9 @@ public class SnakeGame extends Application {
         stage.setTitle("Snake");
         stage.setScene(scene);
         stage.setResizable(false);
+        stage.focusedProperty().addListener((property, wasFocused, focused) -> {
+            if (!focused) current.focusLost();
+        });
         showMenu();
         stage.show();
 

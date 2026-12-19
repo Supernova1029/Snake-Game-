@@ -191,6 +191,12 @@ class GameScreen implements Screen {
         }
     }
 
+    @Override
+    public void focusLost() {
+        // Ular tidak boleh terus berjalan saat pemain tidak melihat jendelanya
+        if (game.state() == Game.State.PLAYING) togglePause();
+    }
+
     private void turn(Direction next) {
         // Ular menghadap kanan, jadi tombol kiri tidak dipakai untuk memulai
         if (game.state() == Game.State.READY && next != Direction.LEFT) start();
