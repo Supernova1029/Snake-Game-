@@ -10,4 +10,7 @@ interface Screen {
     void tick(double seconds);
 
     void handleKey(KeyCode code);
+
+    /* Jendela tidak aktif lagi, misalnya karena pemain pindah ke aplikasi lain */
+    default void focusLost() {}
 }

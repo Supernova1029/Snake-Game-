@@ -22,6 +22,8 @@ A snake game for desktop, made with Java and JavaFX.
 | R | Restart |
 | Esc | Pause, or back to the menu |
 
+The game also pauses by itself when you switch to another window.
+
 In the menu, use the arrow keys or W/S to choose, and Enter or Space to select.
 
 ## Run it
